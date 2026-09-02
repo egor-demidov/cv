@@ -23,6 +23,7 @@ cv:
         end_date: present
         highlights:
         - Research Assistantship
+        - Outstanding graduate student award (college level, 2025)
       - institution: New Jersey Institute of Technology
         area: Chemical Engineering
         degree: BS
@@ -34,6 +35,13 @@ cv:
           - 'Magna Cum Laude'
 
     publications:
+      - title: A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in a fast flow reactor
+        authors:
+          - '***Egor V. Demidov***'
+          - 'Alexei F. Khalizov'
+        doi: 10.1021/acs.jpca.6c03212
+        journal: Journal of Physical Chemistry A
+        date: 2026
       - title: An unaccounted pathway for rapid aging of atmospheric soot
         authors:
           - 'Alexei F. Khalizov'
@@ -43,7 +51,8 @@ cv:
           - 'Jeffrey H. Curtis'
           - 'Nicole Riemer'
           - 'Gennady Y. Gor'
-        journal: Submitted to Environmental Science and Technology
+        doi: 10.1021/acs.est.5c00633
+        journal: Environmental Science and Technology
         date: 2025
       - title: Mechanical properties of bare and coated soot aggregates probed by atomic force microscopy
         authors:
@@ -77,6 +86,30 @@ cv:
         date: 2024
 
     conference proceedings (presenting authors underlined):
+      - title: Software for matching isotopic patterns of molecular fragments in mass spectra
+        authors:
+          - '***\underline{Egor V. Demidov}***'
+          - 'Alexei F. Khalizov'
+        journal: American Chemical Society Fall Meeting, Chicago, IL
+        date: 2026-08
+      - title: A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in fast flow reactors
+        authors:
+          - '***\underline{Egor V. Demidov}***'
+          - 'Alexei F. Khalizov'
+        journal: American Chemical Society Fall Meeting, Chicago, IL
+        date: 2026-08
+      - title: Modeling of reactive heterogeneous uptake in a flow reactor
+        authors:
+          - '***\underline{Egor V. Demidov}***'
+          - 'Alexei F. Khalizov'
+        journal: \(44^\text{th}\) Regional Meeting on Kinetics and Dynamics, Boston, MA
+        date: 2026-01
+      - title: Kinetic model for gas-surface uptake experiments in a fast flow reactor
+        authors:
+          - '***\underline{Egor V. Demidov}***'
+          - 'Alexei F. Khalizov'
+        journal: American Chemical Society Middle Atlantic Regional Meeting 2025, South Orange, NJ
+        date: 2025-05
       - title: An unaccounted pathway for rapid aging of atmospheric soot
         authors:
           - 'Alexei F. Khalizov'
@@ -242,22 +275,34 @@ cv:
         date: 2021-06
 
     research projects:
+      - name: Software for matching isotopic patterns of molecular fragments in mass spectra
+        highlights:
+          - Developed a custom searching and candidate scoring algorithm for isotopic patterns in noisy mass spectra
+          - The algorithm does not rely on masses to indentify compounds, enabling its use to process measurements without a mass calibration
+          - The algorithm was implemented in a program with a graphical user interface
+      - name: A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in a fast flow reactor
+        highlights:
+          - "Modeled gas-phase transport with varying levels of detail: from 3D to chained reactor approximation"
+          - Implemented solution of ODEs and iterative fitting in an open-source C++ code
+          - Derived parameters compatible with various aerosol models from fitted results
+          - The project resulted in a publication
       - name: Capillary condensation of vapors on fractal soot aggregates
         highlights:
           - Conducted finite element modeling do determine vapor saturation in an aging chamber
           - Helped extend the capillary condensation model to multiple components
           - Created an open-source C++ library for capillary condensation on soot
-          - The project resulted in a publication submission
+          - The project resulted in a publication
       - name: Development of a soot restructuring model
         highlights:
           - Developed a discrete element method (DEM) contact model for soot aggregates
           - Ran simulations to parametrize the contact model on experiments
           - Created an open-source C++ code for soot aggregate DEM simulations
           - This project resulted in a publication and is featured in another publication
-      - name: Adsorption-induced surface stress in amorphous silica
+      - name: Is surface stress or surface free energy responsible for adsorption-induced deformation?
         highlights:
           - Compared multiple molecular dynamics potentials to find the optimal one for the system of interest
-          - Ran molecular simulations in LAMMPS to study the effects of hydroxylation on the surface stress in silica
+          - Ran molecular dynamics simulations in LAMMPS and Monte Carlo simulations in a custom code using MACE machine learning potential
+          - All simulations were run on GPU nodes on a cluster
       - name: Optics of soot and its surrogates
         highlights:
           - Designed and conducted a series of experiments to investigate the optical properties of bare and coated soot and its surrogates
@@ -272,6 +317,16 @@ cv:
           - The coagulation chamber allowed us to investigate the mechanical differences between nascent soot aggregates and agglomerates of aggregates
 
     software projects:
+      - name: '[IsoGlyph - matching isotopic spectra](https://github.com/iso-glyph/isoglyph-releases)'
+        highlights:
+          - Developed a desktop application for automatic pattern matching in noisy mass spectra
+          - A custom algorithm used to find and score potential matches
+          - Implemented in Python with a PyQt frontend
+      - name: '[Heterogeneous uptake web-application](https://www.edemidov.com/heterogeneous-uptake)'
+        highlights:
+          - Developed a web-application that fits experimental uptake curves obtained in a coated wall reactor to a mechanistic model
+          - Backend algorithm that solves for mass transport and chemical reaction and performs fitting written in C++
+          - Fronted implemented in React
       - name: '[Capillary condensation web-application](https://www.edemidov.com/capillary-condensation)'
         highlights:
           - Developed a web-application that simulates capillary condensation of trace chemicals on fractal soot
@@ -293,6 +348,10 @@ cv:
           - 'Tools Used: Docker, Bash'
 
     referee work:
+      - name: Journal of Aerosol Science
+        date: 2026
+      - name: Journal of Aerosol Science
+        date: 2025
       - name: Atmospheric Pollution Research
         date: 2024
       - name: Nature Reviews Physics
@@ -313,7 +372,7 @@ cv:
 
     areas of expertise:
       - label: Computational chemistry and physics
-        details: discrete element method, classical molecular dynamics, finite element analysis, finite difference methods, discrete dipole approximation, T-matrix, core-shell Mie scattering
+        details: discrete element method, classical molecular dynamics, grand canonical Monte Carlo, machine learning inter-atomic potentials, plane-wave and localized density functional theory, finite element analysis, finite difference methods, discrete dipole approximation, T-matrix, core-shell Mie scattering
       - label: Experimental techniques
         details: scanning electron microscopy, electrostatic aerosol sizing, aerosol scattering measurements, contact angle measurements
 
