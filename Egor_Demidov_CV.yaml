@@ -280,6 +280,11 @@ cv:
           - Developed a custom searching and candidate scoring algorithm for isotopic patterns in noisy mass spectra
           - The algorithm does not rely on masses to indentify compounds, enabling its use to process measurements without a mass calibration
           - The algorithm was implemented in a program with a graphical user interface
+      - name: Dependence of mechanical properties of soot aggregates on their microstructure
+        highlights:
+          - Trained and supervised a student to run molecular dynamics simulations using AIREBO-M reactive potential
+          - Graphitic and amorphous carbon structures were generated and mechanically tested in-silico
+          - The project resulted in a submitted publication
       - name: A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in a fast flow reactor
         highlights:
           - "Modeled gas-phase transport with varying levels of detail: from 3D to chained reactor approximation"
