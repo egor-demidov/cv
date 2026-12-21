@@ -4,8 +4,10 @@
 !*.sh
 !*.py
 !*.tex
+!*.typ
 
 !.gitignore
 !.github/
 !.github/workflows/
 !egorstheme/
+!egorstheme/entries/

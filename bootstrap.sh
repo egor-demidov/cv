@@ -10,4 +10,4 @@ fi
 source ./venv/bin/activate
 
 # Install RenderCV
-pip3 install rendercv==1.14
+pip3 install rendercv[full]==2.8

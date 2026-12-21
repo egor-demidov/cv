@@ -1,8 +1,7 @@
 cv:
   name: Egor Demidov
-  location: East Newark, NJ
+  location: New Jersey
   email: mail@edemidov.com
-  phone: tel:+1-862-301-2677
   website: https://edemidov.com/
   social_networks:
 #    - network: LinkedIn
@@ -15,15 +14,23 @@ cv:
       username: vZx_CiUAAAAJ
 
   sections:
-    education:
+    Career objectives:
+      - >-
+        Computational materials scientist with 5+ years of experience in all-atom molecular dynamics,
+        enhanced sampling, free energy calculations, Monte Carlo, coarse-grained, and continuum simulations focused on interfacial phenomena, capillarity,
+        adsorption, phase transition, and solid and fluid mechanics. Looking for a position in the field of computational
+        chemistry or materials science to develop methods to accelerate materials discovery and engineering
+        applications.
+
+    Education:
       - institution: New Jersey Institute of Technology
         area: Chemistry
         degree: PhD
         start_date: 2023-09
         end_date: present
         highlights:
-        - Research Assistantship
-        - Outstanding graduate student award (college level, 2025)
+        - "Advisors: Alexei Khalizov, Gennady Gor"
+        - "Dissertation: “Atomistic and Discrete Element Modeling of Wet Nanostructured Materials”"
       - institution: New Jersey Institute of Technology
         area: Chemical Engineering
         degree: BS
@@ -34,7 +41,210 @@ cv:
           - 'Albert Dorman Honors Scholar'
           - 'Magna Cum Laude'
 
-    publications:
+    Professional experience:
+      - company: Naval Research Laboratory
+        position: Materials Discovery Apprentice
+        location: Washington, DC
+        start_date: 2025-12
+        end_date: present
+        summary: "Mentor: Noam Bernstein"
+        highlights:
+          - >-
+            Adopted **MACE machine-learning potential** for prediction of silica-water
+            **interface thermodynamics and mechanics**, gaining an **order of 1000 speedup**
+            over industry-standard first-principles simulation techniques, while producing
+            nearly-identical results (within 2%). This novel modeling approach greatly
+            accelerates computational screening of candidates during materials discovery.
+
+          - >-
+            Built a curated library of minimal reference structures optimized with DFT
+            to benchmark and validate the MACE model.
+
+          - >-
+            Derived a **hybrid ensemble** for adsorption and stress sampling with fully
+            flexible substrate and adsorbate molecules. Concurrent sampling of equilibrium
+            adsorbate loading and atomic configuration distributions **halved the number
+            of required simulations** and **improved physical rigor** of simulations.
+
+          - >-
+            Developed **torchsim-gcmc**, a Python toolkit for **GPU-efficient Hamiltonian /
+            Grand Canonical Monte Carlo simulations** with ML interatomic potentials by
+            batching energy inference for independent concurrent replicas into a single
+            CUDA call. Achieved an **8 times increase in simulation throughput** (atom-step/s)
+            compared to naive concurrent execution of replicas on Nvidia A100 GPU.
+
+          - >-
+            Brought MACE expertise back to the research group at NJIT, **identified a project**
+            that could gain new insights from ML potentials, and led a student to
+            **calculate free energies and equilibrium constants** of ion association in
+            solutions using **umbrella sampling** with MACE. Achieved reaction free energy
+            predictions **within 30% of experimentally measured values** for benchmark systems.
+
+          - >-
+            Automated and supported **month-long HPC** GPU workflows with
+            **successful cluster outage recovery**.
+
+      - company: New Jersey Institute of Technology
+        position: Doctoral Researcher
+        location: Newark, NJ
+        start_date: 2023-09
+        end_date: present
+        summary: "Advisors: Alexei Khalizov, Gennady Gor"
+        highlights:
+          - >-
+            Identified knowledge gaps preventing efficient **modeling of wet nanostructured
+            materials**, which have morphological features at different scales, all of
+            which affecting bulk properties and behavior. Developed **multiscale modeling
+            methods** that incorporated molecular-level interactions into coarse-grained
+            DEM models, **reducing the number of resolved particles by a factor of 100-1000**
+            compared to all-atom simulations.
+
+          - >-
+            Proposed **novel DEM interaction models** for **many-body capillary liquid
+            bridge effects** and **elastic sintered bonds** in nanoparticle aggregates,
+            where existing approaches were lacking or not sufficient. Combined them with
+            industry-standard representations for elasticity, friction, and cohesion to
+            produce complete multiphysics contact models. The empirical many-body capillary
+            liquid bridge model yielded a **2000 times performance improvement** over
+            explicit Lagrangian CFD.
+
+          - >-
+            Implemented an **in-house DEM code in C++**, designed for modularity and optimized
+            for performance on sparse, non-periodic granular systems. Modularity was achieved
+            at no run-time performance cost through the use of C++ compile-time templates to
+            assemble the multiphysics contact model from individual interactions. The code
+            was optimized by tree-based neighbor lists and accelerated by OpenMP parallelization,
+            yielding an **80 times speedup** over unoptimized baseline for a test granular system.
+
+          - >-
+            Connected the wet DEM model with experimentally-controlled conditions through
+            a kinetic capillary condensation solver. Worked **closely with experimentalists**
+            to set up digital twin simulations, which **helped interpret experimental results**
+            through additional microscopic insights provided by modeling. Predictive
+            **model runs guided experimental design** and optimized experimental conditions.
+
+          - >-
+            In an independent project, developed **IsoGlyph** -- a GUI desktop
+            **application for automated identification of ion fragments** containing
+            polyisotopic elements in mass spectra based on shape similarity matching of
+            theoretical envelopes. IsoGlyph successfully matches ions in noisy, contaminated
+            spectra and is **actively used by 6+ analytical chemists** across different
+            research groups.
+
+          - >-
+            In another independent project, developed and iteratively simplified a coupled
+            model for **mass transfer, fluid dynamics, and reactive adsorption in a flow reactor**.
+            Starting from a 3D domain represented by a system of PDEs solved with FEM, the
+            dimensionality was reduced to a system of ODEs solved with CVODE. Simplification
+            enabled **inversion of model parameters from experimental data** with
+            **no accuracy loss** at target conditions.
+
+          - Helped organize a regional research meeting with 30+ participants.
+
+          - >-
+            Acquired computational resources by writing research proposals and applying
+            for compute allocations. PI: MAT-260114 NSF Access allocation, $42,800
+            estimated value. Co-PI: EES-240043 NSF Access allocation, $42,800 estimated value.
+
+    Core Technical Skills:
+      - label: MD & MC
+        details: >-
+          All-atom MD (LAMMPS, ASE); multiscale workflows; Monte Carlo (ASE);
+          development of efficient hybrid MD/MC simulation schemes
+      - label: MLIP & QM/DFT
+        details: >-
+          MACE machine-learning potential (pyTorch); DFT (Gaussian, ORCA, Quantum ESPRESSO);
+          training set generation and management
+      - label: Continuum modeling & computational geometry
+        details: >-
+          FEM solid and fluid mechanics incl. heat and mass transport (COMSOL);
+          reactor kinetics (SciPy, SUNDIALS); constrained mesh-based interface
+          solvers; meshing, mesh refinement and processing (CGAL);
+          finite difference PDE methods
+      - label: Sampling & free energy
+        details: >-
+          Enhanced sampling in MD (PLUMED and COLVARS); umbrella sampling and
+          integration; reaction free energy and equilibrium constant calculation;
+          validation against experiment; statistical mechanics and thermodynamics;
+          PMF profile & free energy landscape reconstruction (WHAM, MBAR)
+      - label: Phase change & VLE
+        details: >-
+          Capillary condensation; nucleation and condensation kinetics; solubility
+          and partitioning; confinement effects; curvature effects on vapor pressure
+      - label: Interfaces & mechanics
+        details: >-
+          Adsorption on surfaces and porous materials; adsorption-induced deformation;
+          capillary forces in liquid bridges; surface wetting and contact angle;
+          Langmuir-Hinshelwood reactive adsorption
+      - label: Solutions & reactions
+        details: >-
+          Ionic association free energy and equilibrium constant modeling in vapor
+          phase and in solution
+      - label: Nanoparticles & aggregates
+        details: >-
+          Interactions governing collective behavior of nanoparticles (friction &
+          lubrication, cohesion, sintering, electrostatics, capillarity & solvation,
+          elasticity); aggregate formation, morphological and mechanical
+          characterization, and condensation-driven restructuring
+      - label: Image processing & tomography reconstruction
+        details: >-
+          Characterization of material microstructure from HR-TEM imaging; noise
+          filtering and reconstruction of 3D surface meshes from tomography point clouds
+      - label: Carbon composition & microphysics
+        details: >-
+          Elasticity and brittle fracturing of amorphous, structured, and composite
+          phases of elemental carbon
+      - label: Silica polymorphs & microphysics
+        details: >-
+          Amorphous silica structure generation and characterization; phase stability
+          of silica polymorphs; surface cleavage, reconstruction, and hydroxylation
+      - label: Workflows & HPC
+        details: >-
+          HPC workflow automation with Bash and Python; outage recovery; large
+          dataset structuring, labeling, and management
+      - label: Multiscale method development
+        details: >-
+          Coupling of computational methods to resolve material structure at
+          different scales
+      - label: DEM & multiphysics
+        details: >-
+          DEM contact model development from existing interaction models (Hertz, JKR,
+          Hamaker); creation and implementation of new DEM interaction models;
+          CFD-DEM multiphysics coupling (SPH, Lattice Boltzmann)
+      - label: Scientific software development
+        details: >-
+          Implementation of solvers based on mathematical specifications; validation
+          and verification; unit testing; collaboration and versioning through git;
+          technical documentation; CI/CD pipelines
+      - label: CPU & GPU acceleration
+        details: MPI; OpenMP; Kokkos; CUDA
+      - label: Hardware-aware optimization
+        details: >-
+          Cache locality; speculative execution and indirection penalty;
+          GPU communication; binary operators; structure alignment
+      - label: Languages & frameworks
+        details: C++; Python; JavaScript; Qt/PyQt; React; Astro
+      - label: Development tools & environments
+        details: Linux, macOS, and Windows; git; GitHub actions; Catch 2; GNU debugger
+      - label: Visualization & graphics
+        details: ParaView; VTK; Ovito with Python; Matplotlib; Adobe Illustrator & Photoshop
+
+    Publications:
+      - title: "The Critical Role of Carbon Microstructure in Breakage of Soot Aggregates"
+        authors:
+          - 'Trinh Quoc Dat Luong'
+          - '***Egor V. Demidov***'
+          - 'Xueyan Zhang'
+          - 'Gennady Y. Gor'
+          - 'Alexei F. Khalizov'
+        journal: Carbon - in review
+        date: 2026
+      - title: "IsoGlyph: software for automated matching of isotopic patterns in semi-targeted analysis by mass spectrometry"
+        authors:
+          - '***Egor V. Demidov***'
+          - 'Alexei F. Khalizov'
+        journal: Journal of American Society of Mass Spectrometry
+        date: 2026
       - title: A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in a fast flow reactor
         authors:
           - '***Egor V. Demidov***'
@@ -85,28 +295,41 @@ cv:
         volume: 180, 106392
         date: 2024
 
-    conference proceedings (presenting authors underlined):
+    Conference Proceedings (Presenting Authors Underlined):
+      - title: "Adsorption-induced surface stress vs. surface energy on silica: insights from MACE machine learning pitentials"
+        authors:
+          - '***#underline[Egor V. Demidov]***'
+          - 'Noam Bernstein'
+          - 'Gennady Y. Gor'
+        journal: Northeast Corridor Zeolite Association, Villanova, PA
+        date: 2026-12
+      - title: "IsoGlyph: software for matching isotopic patterns of molecular fragments in mass spectra"
+        authors:
+          - '***#underline[Egor V. Demidov]***'
+          - 'Alexei F. Khalizov'
+        journal: North Jersey Mass Spectrometry Discussion Group, Somerset, NJ
+        date: 2026-09
       - title: Software for matching isotopic patterns of molecular fragments in mass spectra
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Alexei F. Khalizov'
         journal: American Chemical Society Fall Meeting, Chicago, IL
         date: 2026-08
       - title: A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in fast flow reactors
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Alexei F. Khalizov'
         journal: American Chemical Society Fall Meeting, Chicago, IL
         date: 2026-08
       - title: Modeling of reactive heterogeneous uptake in a flow reactor
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Alexei F. Khalizov'
-        journal: \(44^\text{th}\) Regional Meeting on Kinetics and Dynamics, Boston, MA
+        journal: 44#super[th] Regional Meeting on Kinetics and Dynamics, Boston, MA
         date: 2026-01
       - title: Kinetic model for gas-surface uptake experiments in a fast flow reactor
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Alexei F. Khalizov'
         journal: American Chemical Society Middle Atlantic Regional Meeting 2025, South Orange, NJ
         date: 2025-05
@@ -114,18 +337,18 @@ cv:
         authors:
           - 'Alexei F. Khalizov'
           - 'Ella V. Ivanova'
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Ali Hasani'
           - 'Jeffrey Curtis'
           - 'Nicole Riemer'
           - 'Gennady Y. Gor'
-        journal: \(43^\text{rd}\) Regional Meeting on Kinetics and Dynamics, Newark, NJ
+        journal: 43#super[rd] Regional Meeting on Kinetics and Dynamics, Newark, NJ
         date: 2025-01
       - title: An unaccounted pathway for rapid aging of atmospheric soot
         authors:
           - 'Alexei F. Khalizov'
           - 'Ella V. Ivanova'
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Ali Hasani'
           - 'Jeffrey Curtis'
           - 'Nicole Riemer'
@@ -134,39 +357,39 @@ cv:
         date: 2024-12
       - title: Soot restructuring in condensation-evaporation cycles
         authors:
-          - '\underline{Alexei F. Khalizov}'
+          - '#underline[Alexei F. Khalizov]'
           - 'Ali Hasani'
           - '***Egor V. Demidov***'
-        journal: American Association for Aerosol Research \(42^\text{nd}\) Annual Conference, Albuquerque, NM
+        journal: American Association for Aerosol Research 42#super[nd] Annual Conference, Albuquerque, NM
         date: 2024-10
       - title: Capillary condensation as an unaccounted pathway for rapid aging of atmospheric soot
         authors:
-          - '\underline{Ella V. Ivanova}'
+          - '#underline[Ella V. Ivanova]'
           - '***Egor V. Demidov***'
           - 'Nicole Riemer'
           - 'Gennady Y. Gor'
           - 'Alexei F. Khalizov'
-        journal: American Association for Aerosol Research \(42^\text{nd}\) Annual Conference, Albuquerque, NM
+        journal: American Association for Aerosol Research 42#super[nd] Annual Conference, Albuquerque, NM
         date: 2024-10
       - title: Reconciling measured and modeled optical properties of black carbon
         authors:
-          - '\underline{Ogochukwu Y. Enekwizu}'
+          - '#underline[Ogochukwu Y. Enekwizu]'
           - '***Egor V. Demidov***'
           - 'Arthur J. Sedlacek'
           - 'Ernie R. Lewis'
           - 'Alexei F. Khalizov'
-        journal: American Association for Aerosol Research \(42^\text{nd}\) Annual Conference, Albuquerque, NM
+        journal: American Association for Aerosol Research 42#super[nd] Annual Conference, Albuquerque, NM
         date: 2024-10
       - title: Discrete element method model for restructuring of soot aggregates
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Gennady Y. Gor'
           - 'Alexei F. Khalizov'
-        journal: American Association for Aerosol Research \(42^\text{nd}\) Annual Conference, Albuquerque, NM
+        journal: American Association for Aerosol Research 42#super[nd] Annual Conference, Albuquerque, NM
         date: 2024-10
       - title: Reconciling measured and modeled optical properties of black carbon
         authors:
-          - '\underline{Ogochukwu Y. Enekwizu}'
+          - '#underline[Ogochukwu Y. Enekwizu]'
           - '***Egor V. Demidov***'
           - 'Arthur J. Sedlacek'
           - 'Ernie R. Lewis'
@@ -175,52 +398,52 @@ cv:
         date: 2024-10
       - title: Modeling of soot restructuring
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Gennady Y. Gor'
           - 'Alexei F. Khalizov'
         journal: Pacific Northwest National Laboratory Environmental Molecular Sciences Laboratory User Meeting, online
         date: 2024-10
       - title: Discrete element method model for restructuring of atmospheric soot aggregates
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Gennady Y. Gor'
           - 'Alexei F. Khalizov'
         journal: American Chemical Society Middle Atlantic Regional Meeting 2024, University Park, PA
         date: 2024-06
       - title: Development of a model for restructuring of fractal soot aggregates and its parameterization using AFM experiments
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Ali Hasani'
           - 'Gennady Y. Gor'
           - 'Alexei F. Khalizov'
-        journal: \(42^\text{nd}\) Regional Meeting on Kinetics and Dynamics, Hartford, CT
+        journal: 42#super[nd] Regional Meeting on Kinetics and Dynamics, Hartford, CT
         date: 2024-01
       - title: An algorithm for evaluating fractal parameters of a single soot aggregate
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Alexei F. Khalizov'
-        journal: American Association for Aerosol Research \(41^\text{st}\) Annual Conference, Portland, OR
+        journal: American Association for Aerosol Research 41#super[st] Annual Conference, Portland, OR
         date: 2023-10
       - title: Modeling of joint capillary condensation of trace chemicals and water on fractal soot aggregates
         authors:
-          - '\underline{Ella V. Ivanova}'
+          - '#underline[Ella V. Ivanova]'
           - 'Ali Hasani'
           - '***Egor V. Demidov***'
           - 'Gennady Y. Gor'
           - 'Alexei F. Khalizov'
-        journal: American Association for Aerosol Research \(41^\text{st}\) Annual Conference, Portland, OR
+        journal: American Association for Aerosol Research 41#super[st] Annual Conference, Portland, OR
         date: 2023-10
       - title: Retrieval of the fractal parameters of individual soot aggregates
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Laurence Lu'
           - 'Divjyot Singh'
           - 'Alexei F. Khalizov'
-        journal: \(41^\text{st}\) Regional Meeting on Kinetics and Dynamics, Amherst, MA
+        journal: 41#super[st] Regional Meeting on Kinetics and Dynamics, Amherst, MA
         date: 2023-01
       - title: Light absorption and scattering by coated combustion soot and its surrogates
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Ali Hasani'
           - 'Ogochukwu Enekwizu'
           - 'Chong Qiu'
@@ -229,100 +452,100 @@ cv:
         date: 2022-12
       - title: Heterogeneous nucleation of a non-wetting vapor on NaCl aerosol nanoparticles and its implications on cloud forming and optical properties
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Alexei F. Khalizov'
         journal: American Chemical Society Northeast Regional Meeting 2022, Rochester, NY
         date: 2022-10
       - title: Predicting vapor supersaturation and particle growth rate in a laminar flow
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Alexei F. Khalizov'
-        journal: \(40^\text{th}\) Regional Meeting on Kinetics and Dynamics, online
+        journal: 40#super[th] Regional Meeting on Kinetics and Dynamics, online
         date: 2022-01
       - title: Different mechanisms of soot restructuring by wetting and non-wetting liquid
         authors:
-          - '\underline{Ali Hasani}'
+          - '#underline[Ali Hasani]'
           - '***Egor V. Demidov***'
           - 'Alexei F. Khalizov'
-        journal: \(40^\text{th}\) Regional Meeting on Kinetics and Dynamics, online
+        journal: 40#super[th] Regional Meeting on Kinetics and Dynamics, online
         date: 2022-01
       - title: Light scattering and absorption by soot aerosols with different morphologies and coating distributions
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Ali Hasani'
           - 'Ogochukwu Enekwizu'
           - 'Alexei F. Khalizov'
-        journal: \(102^\text{nd}\) American Meteorological Society Annual Meeting, online
+        journal: 102#super[nd] American Meteorological Society Annual Meeting, online
         date: 2022-01
       - title: Methods for predicting supersaturation in a laminar flow
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Alexei F. Khalizov'
-        journal: \(102^\text{nd}\) American Meteorological Society Annual Meeting, online
+        journal: 102#super[nd] American Meteorological Society Annual Meeting, online
         date: 2022-01
       - title: Different mechanisms of soot restructuring by wetting and non-wetting liquids
         authors:
-          - '\underline{Ali Hasani}'
+          - '#underline[Ali Hasani]'
           - '***Egor V. Demidov***'
           - 'Alexei F. Khalizov'
         journal: American Geophysical Union Fall Meeting 2021, online
         date: 2021-12
       - title: Enhanced light scattering and absorption by soot aerosols with different coating distributions
         authors:
-          - '***\underline{Egor V. Demidov}***'
+          - '***#underline[Egor V. Demidov]***'
           - 'Alexei F. Khalizov'
         journal: American Chemical Society Middle Atlantic Regional Meeting 2021, online
         date: 2021-06
 
-    research projects:
-      - name: Software for matching isotopic patterns of molecular fragments in mass spectra
-        highlights:
-          - Developed a custom searching and candidate scoring algorithm for isotopic patterns in noisy mass spectra
-          - The algorithm does not rely on masses to indentify compounds, enabling its use to process measurements without a mass calibration
-          - The algorithm was implemented in a program with a graphical user interface
-      - name: Dependence of mechanical properties of soot aggregates on their microstructure
-        highlights:
-          - Trained and supervised a student to run molecular dynamics simulations using AIREBO-M reactive potential
-          - Graphitic and amorphous carbon structures were generated and mechanically tested in-silico
-          - The project resulted in a submitted publication
-      - name: A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in a fast flow reactor
-        highlights:
-          - "Modeled gas-phase transport with varying levels of detail: from 3D to chained reactor approximation"
-          - Implemented solution of ODEs and iterative fitting in an open-source C++ code
-          - Derived parameters compatible with various aerosol models from fitted results
-          - The project resulted in a publication
-      - name: Capillary condensation of vapors on fractal soot aggregates
-        highlights:
-          - Conducted finite element modeling do determine vapor saturation in an aging chamber
-          - Helped extend the capillary condensation model to multiple components
-          - Created an open-source C++ library for capillary condensation on soot
-          - The project resulted in a publication
-      - name: Development of a soot restructuring model
-        highlights:
-          - Developed a discrete element method (DEM) contact model for soot aggregates
-          - Ran simulations to parametrize the contact model on experiments
-          - Created an open-source C++ code for soot aggregate DEM simulations
-          - This project resulted in a publication and is featured in another publication
-      - name: Is surface stress or surface free energy responsible for adsorption-induced deformation?
-        highlights:
-          - Compared multiple molecular dynamics potentials to find the optimal one for the system of interest
-          - Ran molecular dynamics simulations in LAMMPS and Monte Carlo simulations in a custom code using MACE machine learning potential
-          - All simulations were run on GPU nodes on a cluster
-      - name: Optics of soot and its surrogates
-        highlights:
-          - Designed and conducted a series of experiments to investigate the optical properties of bare and coated soot and its surrogates
-          - The project resulted in a publication
-      - name: Aerosol growth tube
-        highlights:
-          - Designed a condenser tube with precise vapor supersaturation control
-          - Rates of heat and mass transfer in the condenser were simulated numerically
-      - name: Aerosol coagulation chamber
-        highlights:
-          - Extended Alexei Khalizov's aerosol generation and aging system with a coagulation chamber with controlled residence time
-          - The coagulation chamber allowed us to investigate the mechanical differences between nascent soot aggregates and agglomerates of aggregates
+#    Research Projects:
+#      - name: Software for matching isotopic patterns of molecular fragments in mass spectra
+#        highlights:
+#          - Developed a custom searching and candidate scoring algorithm for isotopic patterns in noisy mass spectra
+#          - The algorithm does not rely on masses to indentify compounds, enabling its use to process measurements without a mass calibration
+#          - The algorithm was implemented in a program with a graphical user interface
+#      - name: Dependence of mechanical properties of soot aggregates on their microstructure
+#        highlights:
+#          - Trained and supervised a student to run molecular dynamics simulations using AIREBO-M reactive potential
+#          - Graphitic and amorphous carbon structures were generated and mechanically tested in-silico
+#          - The project resulted in a submitted publication
+#      - name: A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in a fast flow reactor
+#        highlights:
+#          - "Modeled gas-phase transport with varying levels of detail: from 3D to chained reactor approximation"
+#          - Implemented solution of ODEs and iterative fitting in an open-source C++ code
+#          - Derived parameters compatible with various aerosol models from fitted results
+#          - The project resulted in a publication
+#      - name: Capillary condensation of vapors on fractal soot aggregates
+#        highlights:
+#          - Conducted finite element modeling do determine vapor saturation in an aging chamber
+#          - Helped extend the capillary condensation model to multiple components
+#          - Created an open-source C++ library for capillary condensation on soot
+#          - The project resulted in a publication
+#      - name: Development of a soot restructuring model
+#        highlights:
+#          - Developed a discrete element method (DEM) contact model for soot aggregates
+#          - Ran simulations to parametrize the contact model on experiments
+#          - Created an open-source C++ code for soot aggregate DEM simulations
+#          - This project resulted in a publication and is featured in another publication
+#      - name: Is surface stress or surface free energy responsible for adsorption-induced deformation?
+#        highlights:
+#          - Compared multiple molecular dynamics potentials to find the optimal one for the system of interest
+#          - Ran molecular dynamics simulations in LAMMPS and Monte Carlo simulations in a custom code using MACE machine learning potential
+#          - All simulations were run on GPU nodes on a cluster
+#      - name: Optics of soot and its surrogates
+#        highlights:
+#          - Designed and conducted a series of experiments to investigate the optical properties of bare and coated soot and its surrogates
+#          - The project resulted in a publication
+#      - name: Aerosol growth tube
+#        highlights:
+#          - Designed a condenser tube with precise vapor supersaturation control
+#          - Rates of heat and mass transfer in the condenser were simulated numerically
+#      - name: Aerosol coagulation chamber
+#        highlights:
+#          - Extended Alexei Khalizov's aerosol generation and aging system with a coagulation chamber with controlled residence time
+#          - The coagulation chamber allowed us to investigate the mechanical differences between nascent soot aggregates and agglomerates of aggregates
 
-    software projects:
-      - name: '[IsoGlyph - matching isotopic spectra](https://github.com/iso-glyph/isoglyph-releases)'
+    Software Projects:
+      - name: '[IsoGlyph - matching isotopic spectra](https://www.isoglyph.org/)'
         highlights:
           - Developed a desktop application for automatic pattern matching in noisy mass spectra
           - A custom algorithm used to find and score potential matches
@@ -343,16 +566,18 @@ cv:
           - Implemented the developed contact model in an in-house code
           - 'Tools Used: C++, OpenMP, Eigen'
           - The project resulted in a publication
-      - name: '[soot-dem-gui](https://github.com/egor-demidov/soot-dem-gui)'
-        highlights:
-          - Developed a graphical user interface wrapper from the soot mechanics engine
-          - 'Tools Used: C++, Qt, VTK'
-      - name: '[create-latexdiff](https://github.com/egor-demidov/create-latexdiff)'
-        highlights:
-          - Developed a GitHub action to automatically generate latexdiff files for version-controlled \LaTeX\ projects
-          - 'Tools Used: Docker, Bash'
+#      - name: '[soot-dem-gui](https://github.com/egor-demidov/soot-dem-gui)'
+#        highlights:
+#          - Developed a graphical user interface wrapper from the soot mechanics engine
+#          - 'Tools Used: C++, Qt, VTK'
+#      - name: '[create-latexdiff](https://github.com/egor-demidov/create-latexdiff)'
+#        highlights:
+#          - Developed a GitHub action to automatically generate latexdiff files for version-controlled LaTeX projects
+#          - 'Tools Used: Docker, Bash'
 
-    referee work:
+    Referee Work:
+      - name: Cell Reports Physical Science
+        date: 2026
       - name: Journal of Aerosol Science
         date: 2026
       - name: Journal of Aerosol Science
@@ -366,20 +591,29 @@ cv:
       - name: Journal of Geophysical Research
         date: 2024
 
-    event organization:
-      - name: 43rd Regional Meeting on Kinetics and Dynamics
-        date: 2025-01-25
-        highlights:
-          - Created and maintained the \underline{[meeting website](https://rmkd.edemidov.com/)}
-          - Handled participant registration
-          - Made the event schedule
-          - Helped with space and catering arrangements
+    Awards:
+      - NJIT CSLA Outstanding Graduate Student Award (2025)
 
-    areas of expertise:
-      - label: Computational chemistry and physics
-        details: discrete element method, classical molecular dynamics, grand canonical Monte Carlo, machine learning inter-atomic potentials, plane-wave and localized density functional theory, finite element analysis, finite difference methods, discrete dipole approximation, T-matrix, core-shell Mie scattering
-      - label: Experimental techniques
-        details: scanning electron microscopy, electrostatic aerosol sizing, aerosol scattering measurements, contact angle measurements
+    Grants and Funding:
+      - label: NSF ACCESS allocation MAT-260114
+        details: "PI. Estimated compute value: $42,800."
+      - label: NSF ACCESS allocation EES-240043
+        details: "Co-PI. Estimated compute value: $42,800."
+
+#    Event Organization:
+#      - name: 43rd Regional Meeting on Kinetics and Dynamics
+#        date: 2025-01-25
+#        highlights:
+#          - Created and maintained the [#underline[meeting website]](https://rmkd.edemidov.com/)
+#          - Handled participant registration
+#          - Made the event schedule
+#          - Helped with space and catering arrangements
+
+#    Areas of Expertise:
+#      - label: Computational chemistry and physics
+#        details: discrete element method, classical molecular dynamics, grand canonical Monte Carlo, machine learning inter-atomic potentials, plane-wave and localized density functional theory, finite element analysis, finite difference methods, discrete dipole approximation, T-matrix, core-shell Mie scattering
+#      - label: Experimental techniques
+#        details: scanning electron microscopy, electrostatic aerosol sizing, aerosol scattering measurements, contact angle measurements
 
 design:
   theme: egorstheme
@@ -394,7 +628,13 @@ design:
   last_updated_date_style: Last updated in TODAY
   header_font_size: 25 pt
   text_alignment: left-aligned
-  seperator_between_connections: $|$
+  entries:
+    allow_page_break: true
+  typography:
+    line_spacing: 5pt
+  header:
+    connections:
+      separator: "|"
   use_icons_for_connections: false
   margins:
     page:
@@ -418,39 +658,5 @@ design:
       bottom: 5 pt
       horizontal_between_connections: 10 pt
 
-locale_catalog:
-  phone_number_format: national 
-  date_style: "MONTH_ABBREVIATION YEAR" 
-  abbreviations_for_months:
-    - Jan
-    - Feb
-    - Mar
-    - Apr
-    - May
-    - Jun
-    - Jul
-    - Aug
-    - Sep
-    - Oct
-    - Nov
-    - Dec
-  full_names_of_months:
-    - January
-    - February
-    - March
-    - April
-    - May
-    - June
-    - July
-    - August
-    - September
-    - October
-    - November
-    - December
-  month: month
-  months: months
-  year: year
-  years: years
-  present: present
-  to: to
-
+locale:
+  language: english
