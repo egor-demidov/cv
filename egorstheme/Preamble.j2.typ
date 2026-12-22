@@ -1,5 +1,8 @@
 {% include "typst/Preamble.j2.typ" %}
 
+// Project subdividers inside experience highlights: top-level text without a bullet.
+#let project(body) = block(above: 0.25cm, below: 0.1cm, strong(body))
+
 // One-line entries carry separate cells and their ordinary formatted text.
 #let render-one-line-section(as-table: false, ..entries) = {
   let rows = entries.pos()

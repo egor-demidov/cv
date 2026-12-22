@@ -1,0 +1,506 @@
+% Resume based on Jake Gutierrez / sb2nov/resume (MIT license).
+% ATS-oriented revision: single reading order, no layout tables.
+% Content ported from Egor_Demidov_CV.yaml (rendercv).
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[margin=0.40in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage[normalem]{ulem}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\hypersetup{pdftitle={Egor Demidov - CV},pdfauthor={Egor Demidov}}
+\pagestyle{empty}
+\urlstyle{same}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{0.95}
+
+\newcommand{\resumeLink}[2]{%
+  \href{#1}{\renewcommand{\ULthickness}{0.1pt}\uline{#2}}%
+}
+
+\definecolor{ResumeSectionTitle}{HTML}{17365D}
+\definecolor{ResumeSectionRule}{HTML}{A8B4C2}
+
+\titleformat{\section}
+  {\normalfont\fontsize{11}{12}\selectfont\bfseries
+   \color{ResumeSectionTitle}}
+  {}{0pt}{}
+  [{\color{ResumeSectionRule}\titlerule[0.5pt]}]
+
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+
+% Text separators rather than math-mode vertical bars.
+\newcommand{\sep}{\enspace\textbar\enspace}
+
+% Arguments: degree, institution, dates.
+\newcommand{\resumeEducation}[3]{%
+  \par
+  {\small\noindent
+   \textbf{#1}\sep #2\hspace{0.5em}\hfill\mbox{\itshape #3}%
+   \par}%
+}
+
+% Arguments: job title, mentor / advisors, institution, location, dates.
+\newcommand{\resumeExperience}[5]{%
+  \par\noindent
+  \hbox to \linewidth{%
+    \textbf{#1}{\small\sep #3\sep #4}%
+    \hskip 0.5em\hfil
+    {\small\itshape #5}%
+  }\par
+  {\small #2\par}%
+}
+
+% Arguments: project title (may contain a link), dates.
+\newcommand{\resumeProject}[2]{%
+  \par\noindent\textbf{#1}\hfill{\small\itshape #2}\par
+}
+
+% Arguments: authors, title, venue line.
+% Numbered in descending order (oldest entry = 1); entries are counted
+% in the same run, so a single compile gives correct numbers.
+\newcounter{pubnum}
+\newcounter{pubcount}
+\newcommand{\resumePublication}[3]{%
+  \addtocounter{pubnum}{-1}%
+  \item[\thepubnum.] {#1}\\ ``#2''\\ #3
+}
+
+% Own name: bold italic.
+\newcommand{\me}{\textbf{\textit{Demidov, E.~V.}}}
+% Author marks: place right after a name, e.g. \me\cofirst or Gor, G.~Y.\corr
+\newcommand{\cofirst}{\textsuperscript{\textdagger}}  % equal contribution
+\newcommand{\corr}{\textsuperscript{*}}               % corresponding author
+\newcommand{\presenter}{\textsuperscript{\S}}             % presenting author
+
+% Use standard text bullets (no math glyphs or nested layout lists).
+\newcommand{\resumeItem}[1]{\item #1}
+\newcommand{\resumeItemListStart}{%
+  \begin{itemize}[label=\textbullet,leftmargin=0.17in,
+    topsep=1pt,itemsep=0pt,parsep=0pt,partopsep=0pt]\small}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{1pt}}
+% Second-level list, used inside a \resumeItem{...}.
+\newcommand{\resumeSubItemListStart}{%
+  \begin{itemize}[label=\textendash,leftmargin=0.17in,
+    topsep=0pt,itemsep=0pt,parsep=0pt,partopsep=0pt]}
+\newcommand{\resumeSubItemListEnd}{\end{itemize}}
+% Project subdivision inside an experience entry: section color,
+% no bullet. Use between \resumeItemListEnd and \resumeItemListStart.
+\newcommand{\resumeSubheading}[1]{%
+  \par\vspace{1pt}\noindent
+  {\small\color{ResumeSectionTitle}#1}\par
+}
+% Everything between \resumePubListStart and \resumePubListEnd is read
+% twice: first to count the entries, then to typeset them counting down.
+\long\def\resumePubListStart#1\resumePubListEnd{%
+  \setcounter{pubcount}{0}%
+  {\renewcommand{\resumePublication}[3]{\stepcounter{pubcount}}#1}%
+  \setcounter{pubnum}{\numexpr\value{pubcount}+1\relax}%
+  \begin{itemize}[leftmargin=2.2em,labelsep=0.4em,align=right,
+    topsep=1pt,itemsep=4pt,parsep=0pt,partopsep=0pt]\small
+  #1%
+  \end{itemize}\vspace{1pt}%
+}
+\let\resumePubListEnd\relax
+\newcommand{\resumeSkill}[2]{\noindent\textbf{#1:} #2\par}
+
+\newlength{\skillLabelWidth}
+\setlength{\skillLabelWidth}{2in}
+
+\newlength{\skillColumnGap}
+\setlength{\skillColumnGap}{0.12in}
+
+\newcommand{\resumeSkillRow}[2]{%
+  \vspace{1pt}
+  \par\noindent
+  \parbox[t]{\skillLabelWidth}{\raggedright\bfseries #1}%
+  \hspace{\skillColumnGap}%
+  \parbox[t]{\dimexpr\linewidth-\skillLabelWidth-\skillColumnGap\relax}{%
+    \raggedright #2}%
+  \par\vspace{1pt}%
+}
+
+\newcommand{\resumeSkillDivider}{%
+  \par
+  {\color{ResumeSectionRule!30}\hrule height 0.25pt}%
+  \vspace{1pt}%
+}
+
+\begin{document}
+
+%----------HEADING----------
+{\centering
+  {\huge\bfseries Egor Demidov}\par\vspace{1pt}
+  \small
+  \mbox{New Jersey}\sep
+    \resumeLink{mailto:mail@edemidov.com}{\color{ResumeSectionTitle} mail@edemidov.com}\sep
+    \resumeLink{https://edemidov.com/}{\color{ResumeSectionTitle} edemidov.com}\sep
+    \resumeLink{https://github.com/egor-demidov}{\color{ResumeSectionTitle} GitHub}\sep
+    \resumeLink{https://orcid.org/0000-0003-3082-488X}{\color{ResumeSectionTitle} ORCID}\sep
+    \resumeLink{https://scholar.google.com/citations?user=vZx_CiUAAAAJ}{\color{ResumeSectionTitle}{Google Scholar}}\sep
+  {U.S. Permanent Resident}\par}
+
+%-----------CAREER OBJECTIVES-----------
+\section{CAREER OBJECTIVES}
+
+{\small
+Computational materials scientist with 5+ years of experience in all-atom molecular dynamics, enhanced sampling, free energy calculations,
+  Monte Carlo, coarse-grained, and continuum simulations focused on interfacial phenomena, capillarity, adsorption, phase transition,
+  and solid and fluid mechanics. Looking for a position in the field of computational chemistry, physics, or materials science to develop methods to accelerate materials discovery and engineering applications.
+  Expected to graduate in May 2027.
+\par
+}
+
+%-----------EDUCATION-----------
+\section{EDUCATION}
+
+\resumeEducation
+  {PhD in Chemistry}{New Jersey Institute of Technology}
+  {2023 -- 2027 (expected)}
+\resumeItemListStart
+  \resumeItem{Advisors: Alexei Khalizov, Gennady Gor}
+  \resumeItem{Dissertation: ``Atomistic and Discrete Element Modeling of Wet Nanostructured Materials''}
+  \resumeItem{Relevant coursework:
+    \resumeSubItemListStart
+      \resumeItem{{\color{ResumeSectionTitle} Computational chemistry} -- foundations of electronic structure, DFT, and ab initio MD}
+      \resumeItem{{\color{ResumeSectionTitle} Nanoporous materials} -- adsorption and adsorption-induced deformation theory; porous material characterization methods}
+      \resumeItem{{\color{ResumeSectionTitle} Continuum mechanics} -- Eulerian and Lagrangian frames; constitutive relations}
+      \resumeItem{{\color{ResumeSectionTitle} Numerical methods} -- solution of PDEs with finite difference methods; Fourier stability analysis}
+      \resumeItem{{\color{ResumeSectionTitle} Statistical mechanics} -- classical and quantum partition functions; derivation of thermodynamic observables}
+      \resumeItem{{\color{ResumeSectionTitle} Inorganic chemistry} -- crystal structures; space groups and symmetry}
+      \resumeItem{{\color{ResumeSectionTitle} Computer systems} -- low-level concepts like cache locality, SIMD, and speculative execution; code optimization}
+    \resumeSubItemListEnd}
+\resumeItemListEnd
+
+\resumeEducation
+  {BS in Chemical Engineering, Minor in Computer Science}{New Jersey Institute of Technology}
+  {2019 -- 2023}
+\resumeItemListStart
+  \resumeItem{Albert Dorman Honors Scholar}
+  \resumeItem{Magna Cum Laude}
+\resumeItemListEnd
+
+%-----------EXPERIENCE-----------
+\section{PROFESSIONAL EXPERIENCE}
+
+\resumeExperience
+  {Doctoral Researcher}
+  {Advisors: Alexei Khalizov, Gennady Gor}{New Jersey Institute of Technology}{Newark, NJ}
+  {Sept 2023 -- present}
+\resumeSubheading{Project 1: Atomistic materials modeling with machine learning potentials\\{\it In collaboration with Noam Bernstein at Naval Research Laboratory}}
+\resumeItemListStart
+  \resumeItem{Adopted \textbf{MACE machine-learning potential} for prediction of silica-water \textbf{interface thermodynamics and mechanics}, gaining an \textbf{order of 1000 speedup} over industry-standard first-principles simulation techniques, while producing nearly identical results (within 2\%). This novel modeling approach greatly accelerates computational screening of candidates during materials discovery.}
+  \resumeItem{Built a curated library of minimal reference structures optimized with DFT to benchmark and validate the MACE model.}
+  \resumeItem{Derived a \textbf{hybrid ensemble} for adsorption and stress sampling with fully flexible substrate and adsorbate molecules. Concurrent sampling of equilibrium adsorbate loading and atomic configuration distributions \textbf{halved the number of required simulations} and \textbf{improved physical rigor} of simulations.}
+  \resumeItem{Developed \textbf{torchsim-gcmc}, a Python toolkit for \textbf{GPU-efficient Hamiltonian / grand canonical Monte Carlo simulations} with ML interatomic potentials by batching energy inference for independent concurrent replicas into a single CUDA call. Achieved an \textbf{8 times increase in simulation throughput} (atom-step/s) compared to naive concurrent execution of replicas on an NVIDIA A100 GPU.}
+  \resumeItem{Brought MACE expertise back to the research group at NJIT, \textbf{identified a project} that could gain new insights from ML potentials, and led a student to \textbf{calculate free energies and equilibrium constants} of ion association in solutions using \textbf{umbrella sampling} with MACE. Achieved reaction free energy predictions \textbf{within 30\% of experimentally measured values} for benchmark systems.}
+  \resumeItem{Automated and supported \textbf{month-long HPC} GPU workflows with \textbf{successful cluster outage recovery}.}
+\resumeItemListEnd
+\resumeSubheading{Project 2: Multiscale modeling of wet nanostructured materials}
+\resumeItemListStart
+  \resumeItem{Identified knowledge gaps preventing efficient \textbf{modeling of wet nanostructured materials}, which have morphological features at different scales, all of which affect bulk properties and behavior. Developed \textbf{multiscale modeling methods} that incorporated molecular-level interactions into coarse-grained DEM models, \textbf{reducing the number of resolved particles by a factor of 100-1000} compared to all-atom simulations.}
+  \resumeItem{Proposed \textbf{novel DEM interaction models} for \textbf{many-body capillary liquid bridge effects} and \textbf{elastic sintered bonds} in nanoparticle aggregates, where existing approaches were lacking or insufficient. Combined them with industry-standard representations for elasticity, friction, and cohesion to produce complete multiphysics contact models. The empirical many-body capillary liquid bridge model yielded a \textbf{2000 times performance improvement} over explicit Lagrangian CFD.}
+  \resumeItem{Implemented an \textbf{in-house DEM code in C++}, designed for modularity and optimized for performance on sparse, non-periodic granular systems. Modularity was achieved at no run-time performance cost through the use of C++ compile-time templates to assemble the multiphysics contact model from individual interactions. The code was optimized by tree-based neighbor lists and accelerated by OpenMP parallelization, yielding an \textbf{80 times speedup} over an unoptimized baseline for a test granular system.}
+  \resumeItem{Connected the wet DEM model with experimentally controlled conditions through a kinetic capillary condensation solver. Worked \textbf{closely with experimentalists} to set up digital twin simulations, which \textbf{helped interpret experimental results} through additional microscopic insights provided by modeling. Predictive \textbf{model runs guided experimental design} and optimized experimental conditions.}
+\resumeItemListEnd
+\resumeSubheading{Project 3:  Mass spectrometry post-processing automation}
+\resumeItemListStart
+  \resumeItem{Developed \textbf{IsoGlyph} -- a GUI desktop \textbf{application for automated identification of ion fragments} containing polyisotopic elements in mass spectra based on shape similarity matching of theoretical envelopes. IsoGlyph successfully matches ions in noisy, contaminated spectra and is \textbf{actively used by 6+ analytical chemists} across different research groups.}
+\resumeItemListEnd
+\resumeSubheading{Project 4: Flow reactor optimization through kinetic modeling}
+\resumeItemListStart
+  \resumeItem{Developed and iteratively simplified a coupled model for \textbf{mass transfer, fluid dynamics, and reactive adsorption in a flow reactor}. Starting from a 3D domain represented by a system of PDEs solved with FEM, the dimensionality was reduced to a system of ODEs solved with CVODE. Simplification enabled \textbf{inversion of model parameters from experimental data} with \textbf{no accuracy loss} at target conditions.}
+  \resumeItem{Insights from kinetic modeling were used to \textbf{optimize reactor feed conditions}. Uncertainties of parameters retrieved with the model were derived from sensitivity equations and the model showed how uncertainties could be reduced by adjusting reaction conditions.}
+\resumeItemListEnd
+
+%-----------SKILLS-----------
+\section{CORE TECHNICAL SKILLS}
+
+{\small
+\resumeSkillRow{MD \& MC}
+  {All-atom MD (LAMMPS, ASE); multiscale workflows; Monte Carlo (ASE); development of efficient hybrid MD/MC simulation schemes}
+\resumeSkillDivider
+\resumeSkillRow{MLIP \& QM/DFT}
+  {MACE machine-learning potential (PyTorch); DFT (Gaussian, ORCA, Quantum ESPRESSO); training set generation and management}
+\resumeSkillDivider
+\resumeSkillRow{Continuum modeling \& computational geometry}
+  {FEM solid and fluid mechanics incl. heat and mass transport (COMSOL); reactor kinetics (SciPy, SUNDIALS); constrained mesh-based interface solvers; meshing, mesh refinement and processing (CGAL); finite difference PDE methods}
+\resumeSkillDivider
+\resumeSkillRow{Sampling \& free energy}
+  {Enhanced sampling in MD (PLUMED and COLVARS); umbrella sampling and integration; reaction free energy and equilibrium constant calculation; validation against experiment; statistical mechanics and thermodynamics; PMF profile \& free energy landscape reconstruction (WHAM, MBAR)}
+\resumeSkillDivider
+\resumeSkillRow{Phase change \& VLE}
+  {Capillary condensation; nucleation and condensation kinetics; solubility and partitioning; confinement effects; curvature effects on vapor pressure}
+\resumeSkillDivider
+\resumeSkillRow{Interfaces \& mechanics}
+  {Adsorption on surfaces and porous materials; adsorption-induced deformation; capillary forces in liquid bridges; surface wetting and contact angle; Langmuir-Hinshelwood reactive adsorption}
+\resumeSkillDivider
+\resumeSkillRow{Solutions \& reactions}
+  {Ionic association free energy and equilibrium constant modeling in vapor phase and in solution}
+\resumeSkillDivider
+\resumeSkillRow{Nanoparticles \& aggregates}
+  {Interactions governing collective behavior of nanoparticles (friction \& lubrication, cohesion, sintering, electrostatics, capillarity \& solvation, elasticity); aggregate formation, morphological and mechanical characterization, and condensation-driven restructuring}
+\resumeSkillDivider
+\resumeSkillRow{Image processing \& tomography reconstruction}
+  {Characterization of material microstructure from HR-TEM imaging; noise filtering and reconstruction of 3D surface meshes from tomography point clouds}
+\resumeSkillDivider
+\resumeSkillRow{Carbon composition \& microphysics}
+  {Elasticity and brittle fracturing of amorphous, structured, and composite phases of elemental carbon}
+\resumeSkillDivider
+\resumeSkillRow{Silica polymorphs \& microphysics}
+  {Amorphous silica structure generation and characterization; phase stability of silica polymorphs; surface cleavage, reconstruction, and hydroxylation}
+\resumeSkillDivider
+\resumeSkillRow{Workflows \& HPC}
+  {HPC workflow automation with Bash and Python; outage recovery; large dataset structuring, labeling, and management}
+\resumeSkillDivider
+\resumeSkillRow{Multiscale method development}
+  {Coupling of computational methods to resolve material structure at different scales}
+\resumeSkillDivider
+\resumeSkillRow{DEM \& multiphysics}
+  {DEM contact model development from existing interaction models (Hertz, JKR, Hamaker); creation and implementation of new DEM interaction models; CFD-DEM multiphysics coupling (SPH, Lattice Boltzmann)}
+\resumeSkillDivider
+\resumeSkillRow{Scientific software development}
+  {Implementation of solvers based on mathematical specifications; validation and verification; unit testing; collaboration and versioning through git; technical documentation; CI/CD pipelines}
+\resumeSkillDivider
+\resumeSkillRow{CPU \& GPU acceleration}
+  {MPI; OpenMP; Kokkos; CUDA}
+\resumeSkillDivider
+\resumeSkillRow{Hardware-aware optimization}
+  {Cache locality; speculative execution and indirection penalty; GPU communication; binary operators; structure alignment}
+\resumeSkillDivider
+\resumeSkillRow{Languages \& frameworks}
+  {C++; Python; JavaScript; Qt/PyQt; React; Astro}
+\resumeSkillDivider
+\resumeSkillRow{Development tools \& environments}
+  {Linux, macOS, and Windows; git; GitHub Actions; Catch2; GNU debugger}
+\resumeSkillDivider
+\resumeSkillRow{Visualization \& graphics}
+  {ParaView; VTK; OVITO with Python; Matplotlib; Adobe Illustrator \& Photoshop}
+}
+
+%-----------PUBLICATIONS-----------
+\section{PUBLICATIONS {\normalfont\small(\cofirst\,equal contribution, \corr\,corresponding author)}}
+
+\resumePubListStart
+\resumePublication
+  {Luong, T.~Q.~D.\cofirst; \me\cofirst; Zhang, X.; Gor, G.~Y.\corr; Khalizov, A.~F.\corr}
+  {The Critical Role of Carbon Microstructure in Breakage of Soot Aggregates}
+  {\textit{Carbon}, \textbf{2026}, in review}
+\resumePublication
+  {\me\corr; Khalizov, A.~F.\corr}
+  {IsoGlyph: software for automated matching of isotopic patterns in semi-targeted analysis by mass spectrometry}
+  {\textit{Journal of the American Society for Mass Spectrometry}, \textbf{2026}, accepted, proofs pending}
+\resumePublication
+  {\me\corr; Khalizov, A.~F.\corr}
+  {A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in a fast flow reactor}
+  {\textit{Journal of Physical Chemistry A}, \textbf{2026}, \resumeLink{https://doi.org/10.1021/acs.jpca.6c03212}{10.1021/acs.jpca.6c03212}}
+\resumePublication
+  {Khalizov, A.~F.\corr; Ivanova, E.~V.\cofirst; \me\cofirst; Hasani, A.; Curtis, J.~H.; Riemer, N.; Gor, G.~Y.}
+  {An unaccounted pathway for rapid aging of atmospheric soot}
+  {\textit{Environmental Science \& Technology}, \textbf{2025}, \resumeLink{https://doi.org/10.1021/acs.est.5c00633}{10.1021/acs.est.5c00633}}
+\resumePublication
+  {Karunarathne, A.\cofirst; \me\cofirst; Hasani, A.; Khalizov, A.~F.\corr}
+  {Mechanical properties of bare and coated soot aggregates probed by atomic force microscopy}
+  {\textit{Journal of Aerosol Science}, \textbf{2025}, 185, 106523, \resumeLink{https://doi.org/10.1016/j.jaerosci.2024.106523}{10.1016/j.jaerosci.2024.106523}}
+\resumePublication
+  {\me; Gor, G.~Y.; Khalizov, A.~F.\corr}
+  {Discrete element method model of soot aggregates}
+  {\textit{Physical Review E}, \textbf{2024}, 110, 054902, \resumeLink{https://doi.org/10.1103/PhysRevE.110.054902}{10.1103/PhysRevE.110.054902}}
+\resumePublication
+  {\me; Enekwizu, O.~Y.; Hasani, A.; Qiu, C.; Khalizov, A.~F.\corr}
+  {Differences and similarities in optical properties of coated fractal soot and its surrogates}
+  {\textit{Journal of Aerosol Science}, \textbf{2024}, 180, 106392, \resumeLink{https://doi.org/10.1016/j.jaerosci.2024.106392}{10.1016/j.jaerosci.2024.106392}}
+\resumePubListEnd
+
+%-----------CONFERENCE PROCEEDINGS-----------
+\section{CONFERENCE PROCEEDINGS {\normalfont\small(\presenter\,presenting author)}}
+
+\resumePubListStart
+\resumePublication
+  {\me\presenter; Bernstein, N.; Gor, G.~Y.}
+  {Adsorption-induced surface stress vs. surface energy on silica: insights from MACE machine learning potentials}
+  {\textit{Northeast Corridor Zeolite Association, Villanova, PA}, \textbf{Dec 2026}. {\color{ResumeSectionTitle} Poster}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {IsoGlyph: software for matching isotopic patterns of molecular fragments in mass spectra}
+  {\textit{North Jersey Mass Spectrometry Discussion Group, Somerset, NJ}, \textbf{Sept 2026}. {\color{ResumeSectionTitle} Poster}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {Software for matching isotopic patterns of molecular fragments in mass spectra}
+  {\textit{American Chemical Society Fall Meeting, Chicago, IL}, \textbf{Aug 2026}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {A model to derive Langmuir-Hinshelwood parameters from heterogeneous uptake experiments in fast flow reactors}
+  {\textit{American Chemical Society Fall Meeting, Chicago, IL}, \textbf{Aug 2026}. {\color{ResumeSectionTitle} Poster}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {Modeling of reactive heterogeneous uptake in a flow reactor}
+  {\textit{44\textsuperscript{th} Regional Meeting on Kinetics and Dynamics, Boston, MA}, \textbf{Jan 2026}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {Kinetic model for gas-surface uptake experiments in a fast flow reactor}
+  {\textit{American Chemical Society Middle Atlantic Regional Meeting 2025, South Orange, NJ}, \textbf{May 2025}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {Khalizov, A.~F.; Ivanova, E.~V.; \me\presenter; Hasani, A.; Curtis, J.; Riemer, N.; Gor, G.~Y.}
+  {An unaccounted pathway for rapid aging of atmospheric soot}
+  {\textit{43\textsuperscript{rd} Regional Meeting on Kinetics and Dynamics, Newark, NJ}, \textbf{Jan 2025}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {Khalizov, A.~F.; Ivanova, E.~V.; \me\presenter; Hasani, A.; Curtis, J.; Riemer, N.; Gor, G.~Y.}
+  {An unaccounted pathway for rapid aging of atmospheric soot}
+  {\textit{American Geophysical Union Fall Meeting 2024, Washington, DC}, \textbf{Dec 2024}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {Khalizov, A.~F.\presenter; Hasani, A.; \me}
+  {Soot restructuring in condensation-evaporation cycles}
+  {\textit{American Association for Aerosol Research 42\textsuperscript{nd} Annual Conference, Albuquerque, NM}, \textbf{Oct 2024}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {Ivanova, E.~V.\presenter; \me; Riemer, N.; Gor, G.~Y.; Khalizov, A.~F.}
+  {Capillary condensation as an unaccounted pathway for rapid aging of atmospheric soot}
+  {\textit{American Association for Aerosol Research 42\textsuperscript{nd} Annual Conference, Albuquerque, NM}, \textbf{Oct 2024}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {Enekwizu, O.~Y.\presenter; \me; Sedlacek, A.~J.; Lewis, E.~R.; Khalizov, A.~F.}
+  {Reconciling measured and modeled optical properties of black carbon}
+  {\textit{American Association for Aerosol Research 42\textsuperscript{nd} Annual Conference, Albuquerque, NM}, \textbf{Oct 2024}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Gor, G.~Y.; Khalizov, A.~F.}
+  {Discrete element method model for restructuring of soot aggregates}
+  {\textit{American Association for Aerosol Research 42\textsuperscript{nd} Annual Conference, Albuquerque, NM}, \textbf{Oct 2024}. {\color{ResumeSectionTitle} Poster}}
+\resumePublication
+  {Enekwizu, O.~Y.\presenter; \me; Sedlacek, A.~J.; Lewis, E.~R.; Khalizov, A.~F.}
+  {Reconciling measured and modeled optical properties of black carbon}
+  {\textit{Pacific Northwest National Laboratory Environmental Molecular Sciences Laboratory User Meeting, online}, \textbf{Oct 2024}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Gor, G.~Y.; Khalizov, A.~F.}
+  {Modeling of soot restructuring}
+  {\textit{Pacific Northwest National Laboratory Environmental Molecular Sciences Laboratory User Meeting, online}, \textbf{Oct 2024}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Gor, G.~Y.; Khalizov, A.~F.}
+  {Discrete element method model for restructuring of atmospheric soot aggregates}
+  {\textit{American Chemical Society Middle Atlantic Regional Meeting 2024, University Park, PA}, \textbf{June 2024}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Hasani, A.; Gor, G.~Y.; Khalizov, A.~F.}
+  {Development of a model for restructuring of fractal soot aggregates and its parameterization using AFM experiments}
+  {\textit{42\textsuperscript{nd} Regional Meeting on Kinetics and Dynamics, Hartford, CT}, \textbf{Jan 2024}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {An algorithm for evaluating fractal parameters of a single soot aggregate}
+  {\textit{American Association for Aerosol Research 41\textsuperscript{st} Annual Conference, Portland, OR}, \textbf{Oct 2023}. {\color{ResumeSectionTitle} Poster}}
+\resumePublication
+  {Ivanova, E.~V.\presenter; Hasani, A.; \me; Gor, G.~Y.; Khalizov, A.~F.}
+  {Modeling of joint capillary condensation of trace chemicals and water on fractal soot aggregates}
+  {\textit{American Association for Aerosol Research 41\textsuperscript{st} Annual Conference, Portland, OR}, \textbf{Oct 2023}. {\color{ResumeSectionTitle} Poster}}
+\resumePublication
+  {\me\presenter; Lu, L.; Singh, D.; Khalizov, A.~F.}
+  {Retrieval of the fractal parameters of individual soot aggregates}
+  {\textit{41\textsuperscript{st} Regional Meeting on Kinetics and Dynamics, Amherst, MA}, \textbf{Jan 2023}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Hasani, A.; Enekwizu, O.; Qiu, C.; Khalizov, A.~F.}
+  {Light absorption and scattering by coated combustion soot and its surrogates}
+  {\textit{American Geophysical Union Fall Meeting 2022, Chicago, IL}, \textbf{Dec 2022}. {\color{ResumeSectionTitle} Poster}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {Heterogeneous nucleation of a non-wetting vapor on NaCl aerosol nanoparticles and its implications on cloud forming and optical properties}
+  {\textit{American Chemical Society Northeast Regional Meeting 2022, Rochester, NY}, \textbf{Oct 2022}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {Predicting vapor supersaturation and particle growth rate in a laminar flow}
+  {\textit{40\textsuperscript{th} Regional Meeting on Kinetics and Dynamics, online}, \textbf{Jan 2022}. {\color{ResumeSectionTitle} Poster}}
+\resumePublication
+  {Hasani, A.\presenter; \me; Khalizov, A.~F.}
+  {Different mechanisms of soot restructuring by wetting and non-wetting liquid}
+  {\textit{40\textsuperscript{th} Regional Meeting on Kinetics and Dynamics, online}, \textbf{Jan 2022}. {\color{ResumeSectionTitle} Poster}}
+\resumePublication
+  {\me\presenter; Hasani, A.; Enekwizu, O.; Khalizov, A.~F.}
+  {Light scattering and absorption by soot aerosols with different morphologies and coating distributions}
+  {\textit{102\textsuperscript{nd} American Meteorological Society Annual Meeting, online}, \textbf{Jan 2022}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {Methods for predicting supersaturation in a laminar flow}
+  {\textit{102\textsuperscript{nd} American Meteorological Society Annual Meeting, online}, \textbf{Jan 2022}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {Hasani, A.\presenter; \me; Khalizov, A.~F.}
+  {Different mechanisms of soot restructuring by wetting and non-wetting liquids}
+  {\textit{American Geophysical Union Fall Meeting 2021, online}, \textbf{Dec 2021}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePublication
+  {\me\presenter; Khalizov, A.~F.}
+  {Enhanced light scattering and absorption by soot aerosols with different coating distributions}
+  {\textit{American Chemical Society Middle Atlantic Regional Meeting 2021, online}, \textbf{June 2021}. {\color{ResumeSectionTitle} Oral presentation}}
+\resumePubListEnd
+
+%-----------SOFTWARE PROJECTS-----------
+\section{SOFTWARE PROJECTS}
+
+\resumeProject{\resumeLink{https://www.isoglyph.org/}{IsoGlyph - matching isotopic spectra}}{}
+\resumeItemListStart
+  \resumeItem{Developed a desktop application for automatic pattern matching in noisy mass spectra}
+  \resumeItem{A custom algorithm used to find and score potential matches}
+  \resumeItem{Implemented in Python with a PyQt frontend}
+\resumeItemListEnd
+
+\resumeProject{\resumeLink{https://www.edemidov.com/heterogeneous-uptake}{Heterogeneous uptake web application}}{}
+\resumeItemListStart
+  \resumeItem{Developed a web application that fits experimental uptake curves obtained in a coated-wall reactor to a mechanistic model}
+  \resumeItem{Backend algorithm, written in C++, that solves for mass transport and chemical reaction and performs fitting}
+  \resumeItem{Frontend implemented in React}
+\resumeItemListEnd
+
+\resumeProject{\resumeLink{https://www.edemidov.com/capillary-condensation}{Capillary condensation web application}}{}
+\resumeItemListStart
+  \resumeItem{Developed a web application that simulates capillary condensation of trace chemicals on fractal soot}
+  \resumeItem{Implemented the capillary condensation model in an open-source C++ library}
+  \resumeItem{Tools used: C++, Emscripten, React}
+\resumeItemListEnd
+
+\resumeProject{\resumeLink{https://github.com/egor-demidov/soot-dem}{soot-dem}}{}
+\resumeItemListStart
+  \resumeItem{Developed a discrete element method contact model for soot aggregate mechanics}
+  \resumeItem{Implemented the developed contact model in an in-house code}
+  \resumeItem{Tools used: C++, OpenMP, Eigen}
+  \resumeItem{The project resulted in a publication}
+\resumeItemListEnd
+
+%-----------REFEREE WORK-----------
+\section{REFEREE WORK}
+
+{\small
+\resumeProject{Cell Reports Physical Science}{2026}
+\resumeProject{Journal of Aerosol Science}{2025, 2026}
+\resumeProject{Atmospheric Pollution Research}{2024}
+\resumeProject{Nature Reviews Physics}{2024}
+\resumeProject{Physical Review Fluids}{2024}
+\resumeProject{Journal of Geophysical Research}{2024}
+}
+
+%-----------AWARDS-----------
+\section{AWARDS}
+
+\resumeItemListStart
+  \resumeItem{NJIT CSLA Outstanding Graduate Student Award (2025)}
+  \resumeItem{AAAR Graduate Student Travel Award (2024)}
+  \resumeItem{Refinery Automation Institute Imaginative Senior Award from the North Jersey AIChE section (2022)}
+\resumeItemListEnd
+
+\section{SERVICE AND OUTREACH}
+
+{\small Helped organize a regional research meeting with 30+ participants (2024)\par}
+
+%-----------GRANTS AND FUNDING-----------
+\section{GRANTS AND FUNDING}
+
+{\small
+\resumeSkill{NSF ACCESS allocation MAT-260114}{PI. Estimated compute value: \$42,800.}
+\resumeSkill{NSF ACCESS allocation EES-240043}{Co-PI. Estimated compute value: \$42,800.}
+}
+
+\end{document}

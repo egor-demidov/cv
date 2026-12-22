@@ -23,6 +23,8 @@
 {% for line in lines[first_row_count:] %}
 {% if education and entry.minor and line == entry.minor %}
     Minor in {{ line|indent(4) }}
+{% elif line.startswith("- #project[") %}
+    {{ line[2:]|indent(4) }}
 {% else %}
     {{ line|indent(4) }}
 {% endif %}
